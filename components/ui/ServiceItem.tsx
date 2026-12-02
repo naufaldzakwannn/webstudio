@@ -19,50 +19,22 @@ type ServiceItemProps = {
 };
 
 export function ServiceItem({ service, number, offset = 0, className }: ServiceItemProps) {
-  const { slug, title, description, technologies, scope, emphasis, preview } = service;
+  const { slug, title, description, emphasis, preview } = service;
 
   return (
     <li className={cn("group relative py-8 md:py-10", className)}>
-      <div className="grid grid-cols-2 gap-y-5 md:grid-cols-12 md:items-center md:gap-x-6">
-        <div className="col-start-1 row-start-1 md:col-span-1">
-          <span className="relative block h-8 w-10 overflow-hidden leading-none">
-            <span className="absolute inset-0 flex items-center font-mono text-sm text-muted transition-transform duration-500 ease-out group-hover:-translate-y-full group-has-[:focus-visible]:-translate-y-full">{number}</span>
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 flex translate-y-full items-center font-display text-xl italic text-accent transition-transform duration-500 ease-out group-hover:translate-y-0 group-has-[:focus-visible]:translate-y-0"
-            >
-              {number}
-            </span>
-          </span>
-        </div>
+      <div className="grid grid-cols-1 gap-y-4 md:grid-cols-12 md:items-center md:gap-x-6">
+        <p className="font-mono text-sm text-muted transition-colors duration-300 group-hover:text-accent md:col-span-1">{number}</p>
 
-        <div className={cn("col-span-2 md:col-span-5 md:col-start-2 md:row-start-1", offsetStyles[offset])}>
-          <h3 className={cn("font-display leading-[1.05] text-foreground", titleStyles[emphasis])}>
-            <Link href={`/services#${slug}`} className="after:absolute after:inset-0 after:content-['']">
+        <div className={cn("md:col-span-5 md:col-start-2", offsetStyles[offset])}>
+          <h3 className={cn("font-display text-foreground", titleStyles[emphasis], "leading-[1.05]")}>
+            <Link href={`/services#${slug}`} className="focus-visible:outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-accent">
               <span className="inline-block transition-transform duration-500 ease-out group-hover:translate-x-2 group-active:translate-x-1 group-has-[:focus-visible]:translate-x-2">{title}</span>
             </Link>
           </h3>
         </div>
 
-        <div className="col-span-2 md:col-span-4 md:col-start-7 md:row-start-1">
-          <p className="max-w-[44ch] text-sm text-muted transition-colors duration-500 group-hover:text-foreground group-has-[:focus-visible]:text-foreground">{description}</p>
-          <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.7rem] text-muted">
-            {technologies.map((tech) => (
-              <li key={tech}>{tech}</li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="col-start-2 row-start-1 justify-self-end md:col-span-2 md:col-start-11">
-          <div className="flex flex-col items-end gap-2 transition-opacity duration-300 group-hover:opacity-0 group-has-[:focus-visible]:opacity-0">
-            <span className="font-mono text-[0.7rem] text-muted">Skala</span>
-            <span role="img" aria-label={`Skala pengerjaan ${scope} dari 5`} className="flex gap-1">
-              {[1, 2, 3, 4, 5].map((step) => (
-                <span key={step} className={cn("h-1.5 w-4 rounded-[1px]", step <= scope ? "bg-foreground" : "bg-border")} />
-              ))}
-            </span>
-          </div>
-        </div>
+        <p className="max-w-[44ch] text-sm text-muted transition-colors duration-500 group-hover:text-foreground group-has-[:focus-visible]:text-foreground md:col-span-4 md:col-start-7">{description}</p>
       </div>
 
       <div
