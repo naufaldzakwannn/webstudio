@@ -7,31 +7,33 @@ type PageSeo = {
   path: string;
 };
 
-export function pageMetadata({ title, description, path }: PageSeo) {
-  return async (_props: unknown, parent: ResolvingMetadata): Promise<Metadata> => {
-    const { openGraph, twitter } = await parent;
-    const fullTitle = `${title} · ${siteConfig.name}`;
-    return {
-      title,
+export async function buildPageMetadata(parent: ResolvingMetadata, { title, description, path }: PageSeo): Promise<Metadata> {
+  const { openGraph, twitter } = await parent;
+  const fullTitle = `${title} · ${siteConfig.name}`;
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "website",
+      locale: siteConfig.locale,
+      siteName: siteConfig.name,
+      title: fullTitle,
       description,
-      alternates: { canonical: path },
-      openGraph: {
-        type: "website",
-        locale: siteConfig.locale,
-        siteName: siteConfig.name,
-        title: fullTitle,
-        description,
-        url: path,
-        images: openGraph?.images,
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: fullTitle,
-        description,
-        images: twitter?.images,
-      },
-    };
+      url: path,
+      images: openGraph?.images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: twitter?.images,
+    },
   };
+}
+
+export function pageMetadata(seo: PageSeo) {
+  return async (_props: unknown, parent: ResolvingMetadata): Promise<Metadata> => buildPageMetadata(parent, seo);
 }
 
 export function siteJsonLd() {
