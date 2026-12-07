@@ -14,6 +14,10 @@ export type Project = {
   technologies: string[];
   image: ProjectImage;
   href: string;
+  serviceSlug: string;
+  challenge: string;
+  approach: string;
+  outcome: string;
 };
 
 export const projects: Project[] = [
@@ -31,6 +35,10 @@ export const projects: Project[] = [
       height: 1280,
     },
     href: "/portfolio/ruang-kopi-id",
+    serviceSlug: "business-website",
+    challenge: "Menu dan jam buka tiap cabang berbeda, dan semuanya diperbarui lewat pesan ke satu orang.",
+    approach: "Kami memetakan konten per cabang, lalu membangun katalog menu dan halaman lokasi yang dikelola lewat CMS agar tim internal bisa memperbaruinya sendiri.",
+    outcome: "Perubahan menu dan jam buka kini dikerjakan tim internal tanpa menunggu developer.",
   },
   {
     slug: "kelana-logistik",
@@ -46,6 +54,10 @@ export const projects: Project[] = [
       height: 1500,
     },
     href: "/portfolio/kelana-logistik",
+    serviceSlug: "custom-web-application",
+    challenge: "Status pengiriman dicatat di spreadsheet yang diperbarui manual, sehingga tim operasional sering bekerja dengan data yang sudah basi.",
+    approach: "Kami mengamati alur kerja harian tim lebih dulu, lalu membangun dashboard yang hanya menampilkan apa yang dibutuhkan untuk keputusan hari itu.",
+    outcome: "Tim membaca status terkini dari satu layar, bukan dari beberapa file.",
   },
   {
     slug: "lumen-clinic",
@@ -61,6 +73,10 @@ export const projects: Project[] = [
       height: 900,
     },
     href: "/portfolio/lumen-clinic",
+    serviceSlug: "website-redesign",
+    challenge: "Alur reservasi di website lama terlalu panjang, dan pengunjung dari pencarian sering berhenti sebelum selesai.",
+    approach: "Kami memangkas langkah reservasi, menata ulang struktur konten, dan memetakan setiap URL lama ke yang baru agar peringkat pencarian terjaga.",
+    outcome: "Reservasi lebih singkat, dan halaman-halaman penting tetap mudah ditemukan di pencarian.",
   },
   {
     slug: "tanam-studio",
@@ -76,5 +92,9 @@ export const projects: Project[] = [
       height: 1400,
     },
     href: "/portfolio/tanam-studio",
+    serviceSlug: "landing-page",
+    challenge: "Peluncuran kelas hanya punya satu kesempatan: halaman harus langsung jelas dan cepat dibuka di ponsel.",
+    approach: "Satu halaman, satu tujuan: pendaftaran. Konten disusun dari manfaat menuju pendaftaran, dengan gambar yang dioptimasi.",
+    outcome: "Halaman dimuat di bawah dua detik dan mengarahkan pengunjung ke satu tindakan.",
   },
 ];
