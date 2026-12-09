@@ -4,8 +4,8 @@ export type StudioFact = {
 };
 
 export const studioFacts: StudioFact[] = [
+  { label: "Berdiri", value: "2026" },
   { label: "Website dikirim", value: "12+" },
-  { label: "Pengalaman", value: "7+ tahun" },
-  { label: "Teknologi", value: "Next.js, TypeScript, Tailwind" },
-  { label: "Lokasi", value: "Jakarta, ID" },
+  { label: "Fokus", value: "Website bisnis & aplikasi web" },
+  { label: "Waktu respons", value: "1×24 jam kerja" },
 ];
