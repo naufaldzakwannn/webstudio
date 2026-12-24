@@ -1,5 +1,14 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { siteConfig } from "@/lib/data/site";
+
+const fontDir = join(process.cwd(), "assets/fonts");
+const [frauncesRegular, frauncesItalic, plexRegular] = await Promise.all([
+  readFile(join(fontDir, "fraunces-latin-400-normal.woff")),
+  readFile(join(fontDir, "fraunces-latin-400-italic.woff")),
+  readFile(join(fontDir, "ibm-plex-sans-latin-400-normal.woff")),
+]);
 
 export const alt = "Nama Studio: jasa pembuatan website untuk bisnis";
 export const size = { width: 1200, height: 630 };
@@ -17,6 +26,7 @@ export default function OpengraphImage() {
         background: "#F6F5F1",
         color: "#15161B",
         padding: 80,
+        fontFamily: "IBM Plex Sans",
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
@@ -31,7 +41,10 @@ export default function OpengraphImage() {
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-        <div style={{ fontSize: 88, lineHeight: 1.05, letterSpacing: -2 }}>Merancang dulu, baru membangun.</div>
+        <div style={{ display: "flex", flexDirection: "column", fontFamily: "Fraunces", fontSize: 96, lineHeight: 1.04, letterSpacing: -2 }}>
+          <div style={{ fontStyle: "italic" }}>Merancang dulu,</div>
+          <div>baru membangun.</div>
+        </div>
         <div style={{ width: 120, height: 4, background: "#2645F5" }} />
       </div>
 
@@ -40,6 +53,13 @@ export default function OpengraphImage() {
         <div>{new URL(siteConfig.url).host}</div>
       </div>
     </div>,
-    { ...size },
+    {
+      ...size,
+      fonts: [
+        { name: "Fraunces", data: frauncesRegular, style: "normal", weight: 400 },
+        { name: "Fraunces", data: frauncesItalic, style: "italic", weight: 400 },
+        { name: "IBM Plex Sans", data: plexRegular, style: "normal", weight: 400 },
+      ],
+    },
   );
 }
