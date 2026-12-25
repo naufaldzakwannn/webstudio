@@ -117,3 +117,18 @@ Menambah project: tambahkan satu objek di `lib/data/projects.ts` (termasuk `serv
 - **Form kontak belum mengirim apa pun ke server.** `components/contact/ContactForm.tsx` membuka aplikasi email pengguna (`mailto:`) dengan pesan terisi. Untuk pengiriman sungguhan, ganti `onSubmit` dengan Server Action atau endpoint layanan email (mis. Resend), lengkap dengan perlindungan spam.
 - **Semua teks adalah draf**: layanan (`detail`, `includes`), studi kasus project, cerita dan prinsip di `lib/data/about.ts`, serta testimoni. Ganti dengan fakta sebenarnya sebelum rilis.
 - Halaman Tentang belum punya bagian tim (sengaja tidak mengarang orang).
+
+## Halaman 404 dan error
+
+- `app/not-found.tsx`: 404 (status HTTP 404, otomatis `noindex`).
+- `app/error.tsx`: error boundary per-halaman; fokus pindah ke judul, tombol "Coba lagi" memakai prop `retry` (butuh Next ≥ 16.3), menampilkan kode referensi (`digest`). Ada TODO untuk mengirim error ke Sentry.
+- `app/global-error.tsx`: cadangan bila root layout gagal; memakai style inline karena CSS/font tidak tersedia.
+- Gambar OG (`app/opengraph-image.tsx`) memakai font di `assets/fonts/` (format woff, bukan woff2). Lisensi: `assets/fonts/LICENSE.md`.
+
+## Form kontak (Resend)
+
+- Server Action `app/contact/actions.ts` mengirim email lewat REST API Resend (tanpa dependensi tambahan). `Reply-To` diisi email pengirim, jadi cukup tekan "Balas".
+- Environment (lihat `.env.example`): `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (domain harus diverifikasi di Resend), opsional `CONTACT_TO_EMAIL`. Tanpa dua yang pertama, form menampilkan galat sopan dan mencatat ke log server.
+- Anti-spam: honeypot `website`, waktu isi minimum 3 detik, validasi + batas panjang di server, pembatas laju 5 kiriman/10 menit per IP. Pembatas ini hanya di memori per instance (di serverless sifatnya rem darurat). Bila spam masih lolos, tambahkan Cloudflare Turnstile atau Upstash Ratelimit.
+- Pesan dikirim sebagai teks biasa, tanpa HTML.
+- Data pengunjung diteruskan ke Resend: sebutkan di kebijakan privasi.
